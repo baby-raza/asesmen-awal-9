@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asesmen Awal IPA — Kelas 9 SMP</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0f1117;
+    --surface: #181c27;
+    --surface2: #1e2334;
+    --border: #2a3049;
+    --accent: #4f8ef7;
+    --accent2: #7c3aed;
+    --green: #22c55e;
+    --yellow: #eab308;
+    --red: #ef4444;
+    --text: #e8eaf0;
+    --muted: #8892a4;
+    --radius: 12px;
+    --font: 'Plus Jakarta Sans', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== SCREENS ===== */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* ===== LANDING ===== */
+  #screen-landing {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: radial-gradient(ellipse at 50% 0%, #1a2550 0%, var(--bg) 70%);
+  }
+
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .logo-dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  h1.hero {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff 30%, #6ba3fb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 440px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    max-width: 520px;
+    width: 100%;
+    margin-bottom: 36px;
+  }
+
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 12px;
+    font-size: 13px;
+  }
+  .info-card .num { font-size: 22px; font-weight: 800; color: var(--accent); display: block; }
+  .info-card .lbl { color: var(--muted); font-size: 11px; margin-top: 2px; }
+
+  .form-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    width: 100%;
+    max-width: 420px;
+    text-align: left;
+  }
+  .form-box h3 { font-size: 16px; margin-bottom: 18px; font-weight: 700; }
+
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .field input, .field select {
+    width: 100%;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .field input:focus, .field select:focus { border-color: var(--accent); }
+  .field select option { background: #1e2334; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; width: 100%; font-size: 15px; padding: 14px; }
+  .btn-primary:hover { background: #3a7ef0; transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: var(--surface2); color: var(--text); }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-green:hover { background: #16a34a; }
+
+  /* ===== EXAM HEADER ===== */
+  #exam-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,17,23,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .header-left { display: flex; align-items: center; gap: 12px; }
+  .header-name { font-size: 13px; font-weight: 600; }
+  .header-class { font-size: 11px; color: var(--muted); font-family: var(--mono); background: var(--surface2); padding: 3px 8px; border-radius: 4px; }
+
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+  }
+  .timer-box .t-label { font-size: 11px; color: var(--muted); }
+  .timer-box .t-val { font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--accent); }
+  .timer-box.warn .t-val { color: var(--yellow); }
+  .timer-box.danger .t-val { color: var(--red); animation: pulse .8s infinite; }
+
+  .progress-bar-wrap { flex: 1; min-width: 120px; }
+  .progress-bar-track { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 99px; transition: width .3s; }
+  .progress-text { font-size: 11px; color: var(--muted); margin-top: 4px; text-align: right; }
+
+  /* ===== EXAM SCREEN ===== */
+  #screen-exam {
+    flex-direction: column;
+  }
+  #exam-body {
+    flex: 1;
+    max-width: 780px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+
+  /* Section header */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 16px;
+  }
+  .section-badge {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 99px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .section-title { font-size: 15px; font-weight: 700; }
+  .section-count { font-size: 11px; color: var(--muted); margin-left: auto; font-family: var(--mono); }
+
+  /* Question card */
+  .q-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 14px;
+    transition: border-color .2s;
+  }
+  .q-card.answered { border-color: var(--accent); background: #181c27; }
+  .q-card.answered-bs { border-color: #22c55e40; }
+
+  .q-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .q-num .topic-tag {
+    background: var(--surface2);
+    color: var(--muted);
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 10px;
+    margin-left: auto;
+  }
+
+  .q-text {
+    font-size: 14px;
+    line-height: 1.65;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+
+  /* PG Options */
+  .options-list { display: flex; flex-direction: column; gap: 8px; }
+  .opt-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    transition: all .15s;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .opt-label:hover { border-color: var(--accent); background: #1a2550; }
+  .opt-label input[type="radio"], .opt-label input[type="checkbox"] { display: none; }
+  .opt-label.selected { border-color: var(--accent); background: #1a255099; }
+  .opt-key {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 20px;
+  }
+
+  /* BS Options */
+  .bs-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    font-size: 13.5px;
+    margin-bottom: 8px;
+    transition: border-color .2s;
+  }
+  .bs-row.answered-bs { border-color: #2a4a3a; }
+  .bs-text { flex: 1; line-height: 1.5; }
+  .bs-btns { display: flex; gap: 6px; }
+  .bs-btn {
+    padding: 5px 14px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    background: transparent;
+    color: var(--muted);
+    transition: all .15s;
+  }
+  .bs-btn:hover { background: var(--surface2); color: var(--text); }
+  .bs-btn.sel-benar { background: #166534; border-color: var(--green); color: #fff; }
+  .bs-btn.sel-salah { background: #7f1d1d; border-color: var(--red); color: #fff; }
+
+  /* Short answer */
+  .short-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    outline: none;
+    transition: border-color .2s;
+    resize: none;
+  }
+  .short-input:focus { border-color: var(--accent); }
+
+  /* nav buttons */
+  .exam-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(15,17,23,0.97);
+    border-top: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    z-index: 100;
+  }
+  .answered-counter { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+  .answered-counter span { color: var(--accent); font-weight: 700; }
+
+  /* ===== RESULTS ===== */
+  #screen-result {
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 20px 60px;
+    background: radial-gradient(ellipse at 50% -10%, #1a2550 0%, var(--bg) 60%);
+  }
+
+  .result-wrap { max-width: 700px; width: 100%; }
+
+  .result-hero {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .level-badge-big {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 10px 28px;
+    border-radius: 99px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .level-rendah { background: #7f1d1d; color: #fca5a5; }
+  .level-sedang { background: #713f12; color: #fde68a; }
+  .level-tinggi { background: #14532d; color: #bbf7d0; }
+
+  .score-display {
+    font-size: 64px;
+    font-weight: 800;
+    font-family: var(--mono);
+    background: linear-gradient(135deg, #fff, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .score-label { font-size: 13px; color: var(--muted); }
+
+  .topic-breakdown {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+  .topic-breakdown h4 { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px; }
+
+  .topic-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+  .topic-name { width: 180px; color: var(--muted); }
+  .topic-bar-track { flex: 1; height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .topic-bar-fill { height: 100%; border-radius: 99px; }
+  .fill-red { background: var(--red); }
+  .fill-yellow { background: var(--yellow); }
+  .fill-green { background: var(--green); }
+  .topic-score { font-family: var(--mono); font-size: 12px; color: var(--text); min-width: 36px; text-align: right; }
+
+  /* ===== TEACHER PANEL ===== */
+  #screen-teacher {
+    align-items: center;
+    justify-content: flex-start;
+    padding: 32px 20px 60px;
+  }
+
+  .teacher-wrap { max-width: 980px; width: 100%; }
+
+  .teacher-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .teacher-header h2 { font-size: 20px; font-weight: 800; }
+
+  /* Summary cards */
+  .summary-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .sum-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .sum-card .val { font-size: 28px; font-weight: 800; font-family: var(--mono); }
+  .sum-card .lbl { font-size: 11px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .sum-card.c-red .val { color: var(--red); }
+  .sum-card.c-yellow .val { color: var(--yellow); }
+  .sum-card.c-green .val { color: var(--green); }
+  .sum-card.c-blue .val { color: var(--accent); }
+
+  /* Tabs */
+  .tab-bar {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    padding: 9px 18px;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 600;
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all .15s;
+  }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* Table */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th {
+    background: var(--surface2);
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .data-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .data-table tr:hover td { background: var(--surface2); }
+  .data-table tbody tr:last-child td { border-bottom: none; }
+
+  .level-chip {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 99px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .chip-rendah { background: #7f1d1d; color: #fca5a5; }
+  .chip-sedang { background: #713f12; color: #fde68a; }
+  .chip-tinggi { background: #14532d; color: #bbf7d0; }
+
+  .score-mono { font-family: var(--mono); font-size: 13px; font-weight: 700; }
+
+  /* PIN screen */
+  #screen-pin {
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  .pin-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    text-align: center;
+    max-width: 340px;
+    width: 100%;
+  }
+  .pin-icon { font-size: 36px; margin-bottom: 14px; }
+  .pin-box h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+  .pin-box p { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+  .pin-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-align: center;
+    outline: none;
+    margin-bottom: 14px;
+    transition: border-color .2s;
+  }
+  .pin-input:focus { border-color: var(--accent); }
+  .pin-error { color: var(--red); font-size: 12px; margin-top: 8px; display: none; }
+
+  /* Violation bar */
+  #violation-bar {
+    display: none;
+    background: #7f1d1d;
+    color: #fca5a5;
+    text-align: center;
+    padding: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Alert overlay */
+  .alert-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    display: none;
+  }
+  .alert-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    max-width: 380px;
+    width: 90%;
+    text-align: center;
+  }
+  .alert-box .alert-icon { font-size: 44px; margin-bottom: 12px; }
+  .alert-box h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .alert-box p { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+
+  /* Export btn */
+  .export-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+
+  /* Responsive */
+  @media(max-width:600px) {
+    .topic-name { width: 130px; font-size: 11px; }
+    #exam-body { padding: 20px 14px 80px; }
+    .teacher-wrap { max-width: 100%; }
+    .data-table { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- VIOLATION BAR -->
+<div id="violation-bar"></div>
+
+<!-- ALERT OVERLAY -->
+<div class="alert-overlay" id="alert-overlay">
+  <div class="alert-box">
+    <div class="alert-icon">⚠️</div>
+    <h3 id="alert-title">Peringatan!</h3>
+    <p id="alert-msg">Kamu terdeteksi pindah tab/jendela.</p>
+    <button class="btn btn-primary" onclick="closeAlert()">Mengerti, Kembali Mengerjakan</button>
+  </div>
+</div>
+
+<!-- ===== SCREEN: LANDING ===== -->
+<div id="screen-landing" class="screen active">
+  <div class="logo-badge"><span class="logo-dot"></span> Asesmen Diagnostik IPA</div>
+  <h1 class="hero">Tes Kemampuan Akademik<br>IPA Kelas 9</h1>
+  <p class="hero-sub">Asesmen awal untuk memetakan kemampuan akademikmu di materi IPA kelas 7–8 sebelum memulai pembelajaran baru.</p>
+
+  <div class="info-grid">
+    <div class="info-card"><span class="num">40</span><div class="lbl">Total Soal</div></div>
+    <div class="info-card"><span class="num">60</span><div class="lbl">Menit</div></div>
+    <div class="info-card"><span class="num">7</span><div class="lbl">Topik IPA</div></div>
+    <div class="info-card"><span class="num">4</span><div class="lbl">Tipe Soal</div></div>
+  </div>
+
+  <div class="form-box">
+    <h3>📋 Data Peserta</h3>
+    <div class="field">
+      <label>Nama Lengkap</label>
+      <input type="text" id="inp-nama" placeholder="Tulis nama lengkapmu..." autocomplete="off">
+    </div>
+    <div class="field">
+      <label>Kelas</label>
+      <select id="inp-kelas">
+        <option value="">-- Pilih Kelas --</option>
+        <option>9A</option><option>9B</option><option>9C</option><option>9D</option>
+        <option>9E</option><option>9F</option><option>9G</option><option>9H</option>
+        <option>9I</option><option>9J</option><option>9K</option><option>9L</option>
+        <option>9M</option><option>9N</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Nomor Absen</label>
+      <input type="number" id="inp-absen" placeholder="Contoh: 12" min="1" max="40">
+    </div>
+    <div style="font-size:12px;color:var(--muted);background:var(--surface2);border-radius:8px;padding:12px;margin-bottom:16px;line-height:1.6;">
+      ⚠️ <strong style="color:var(--text)">Perhatian:</strong> Asesmen ini memiliki sistem anti-kecurangan. Berpindah tab, meminimalisir jendela, atau mencoba menyontek akan tercatat dan dilaporkan ke guru.
+    </div>
+    <button class="btn btn-primary" onclick="startExam()">Mulai Asesmen →</button>
+    <button class="btn btn-ghost" style="width:100%;margin-top:10px;" onclick="goToPin()">Masuk sebagai Guru 🔑</button>
+  </div>
+</div>
+
+<!-- ===== SCREEN: PIN ===== -->
+<div id="screen-pin" class="screen">
+  <div class="pin-box">
+    <div class="pin-icon">🔐</div>
+    <h3>Panel Guru</h3>
+    <p>Masukkan PIN untuk mengakses hasil asesmen siswa</p>
+    <input type="password" class="pin-input" id="pin-input" maxlength="6" placeholder="••••" oninput="checkPin()">
+    <div class="pin-error" id="pin-error">PIN salah. Coba lagi.</div>
+    <button class="btn btn-ghost" style="width:100%;margin-top:16px;" onclick="showScreen('screen-landing')">← Kembali</button>
+  </div>
+</div>
+
+<!-- ===== SCREEN: EXAM ===== -->
+<div id="screen-exam" class="screen">
+  <div id="exam-header">
+    <div class="header-left">
+      <div>
+        <div class="header-name" id="header-name">—</div>
+        <div class="header-class" id="header-class">—</div>
+      </div>
+    </div>
+    <div class="timer-box" id="timer-box">
+      <span class="t-label">⏱</span>
+      <span class="t-val" id="timer-val">60:00</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-track"><div class="progress-bar-fill" id="prog-fill" style="width:0%"></div></div>
+      <div class="progress-text" id="prog-text">0 / 40 dijawab</div>
+    </div>
+  </div>
+
+  <div id="exam-body"></div>
+
+  <div class="exam-nav">
+    <div class="answered-counter">Terjawab: <span id="nav-answered">0</span>/40</div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-ghost" id="btn-scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Atas</button>
+      <button class="btn btn-primary" onclick="confirmSubmit()">Kumpulkan ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN: RESULT ===== -->
+<div id="screen-result" class="screen">
+  <div class="result-wrap">
+    <div class="result-hero">
+      <div id="res-level-badge" class="level-badge-big level-sedang">Sedang</div>
+      <div class="score-display" id="res-score">0</div>
+      <div class="score-label" id="res-namaskor">Skor Akhir • 0 dari 40 benar</div>
+    </div>
+
+    <div class="topic-breakdown" id="res-topic-breakdown"></div>
+
+    <div class="topic-breakdown">
+      <h4>Ringkasan Performa</h4>
+      <div id="res-summary" style="font-size:14px;line-height:1.8;color:var(--muted);"></div>
+    </div>
+
+    <div style="text-align:center;margin-top:16px;">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Hasil kamu sudah tersimpan. Tunggu instruksi guru selanjutnya.</p>
+      <button class="btn btn-ghost" onclick="showScreen('screen-landing')">← Kembali ke Beranda</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN: TEACHER ===== -->
+<div id="screen-teacher" class="screen">
+  <div class="teacher-wrap">
+    <div class="teacher-header">
+      <div>
+        <h2>📊 Panel Rekap Guru</h2>
+        <p style="font-size:13px;color:var(--muted);">Asesmen Diagnostik IPA Kelas 9</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-green" onclick="exportCSV()">⬇ Export CSV</button>
+        <button class="btn btn-ghost" onclick="clearData()">🗑 Hapus Semua Data</button>
+        <button class="btn btn-ghost" onclick="showScreen('screen-landing')">← Keluar</button>
+      </div>
+    </div>
+
+    <div class="summary-row" id="teacher-summary"></div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('all')">Semua Siswa</button>
+      <button class="tab-btn" onclick="switchTab('rendah')">🔴 Rendah</button>
+      <button class="tab-btn" onclick="switchTab('sedang')">🟡 Sedang</button>
+      <button class="tab-btn" onclick="switchTab('tinggi')">🟢 Tinggi</button>
+      <button class="tab-btn" onclick="switchTab('topik')">Per Topik</button>
+    </div>
+
+    <div class="tab-content active" id="tab-all"></div>
+    <div class="tab-content" id="tab-rendah"></div>
+    <div class="tab-content" id="tab-sedang"></div>
+    <div class="tab-content" id="tab-tinggi"></div>
+    <div class="tab-content" id="tab-topik"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  SOAL DATABASE
+// ============================================================
+const TOPICS = [
+  "Organ Pencernaan",
+  "Sistem Ekskresi",
+  "Gerak & Besaran",
+  "Perubahan Wujud Zat",
+  "Ekosistem",
+  "Pengukuran & Besaran",
+  "Tata Surya"
+];
+
+// SECTION A: Pilihan Ganda (10 soal)
+const PG = [
+  {
+    id:"pg1", topic:"Organ Pencernaan",
+    text:"Urutan organ pencernaan manusia yang benar, mulai dari makanan masuk hingga sisa makanan dikeluarkan, adalah...",
+    opts:["Mulut → kerongkongan → lambung → usus halus → usus besar → anus","Mulut → lambung → kerongkongan → usus halus → usus besar → anus","Mulut → kerongkongan → usus halus → lambung → usus besar → anus","Mulut → kerongkongan → lambung → usus besar → usus halus → anus"],
+    ans:0
+  },
+  {
+    id:"pg2", topic:"Organ Pencernaan",
+    text:"Penyerapan sari makanan terjadi di bagian usus yang disebut...",
+    opts:["Usus besar","Usus dua belas jari","Usus halus (jejunum & ileum)","Rektum"],
+    ans:2
+  },
+  {
+    id:"pg3", topic:"Sistem Ekskresi",
+    text:"Organ ekskresi yang menghasilkan empedu untuk membantu pencernaan lemak adalah...",
+    opts:["Ginjal","Paru-paru","Hati","Kulit"],
+    ans:2
+  },
+  {
+    id:"pg4", topic:"Sistem Ekskresi",
+    text:"Proses penyaringan darah di ginjal terjadi di dalam...",
+    opts:["Tubulus kontortus","Glomerulus","Pelvis renalis","Loop of Henle"],
+    ans:1
+  },
+  {
+    id:"pg5", topic:"Gerak & Besaran",
+    text:"Sebuah mobil bergerak sejauh 120 km dalam waktu 2 jam. Kecepatan rata-rata mobil tersebut adalah...",
+    opts:["50 km/jam","60 km/jam","70 km/jam","80 km/jam"],
+    ans:1
+  },
+  {
+    id:"pg6", topic:"Perubahan Wujud Zat",
+    text:"Ketika kamu meletakkan es batu di luar ruangan, es batu itu lama-kelamaan akan berubah menjadi air. Perubahan wujud yang terjadi adalah...",
+    opts:["Membeku — perubahan dari cair menjadi padat","Mencair — perubahan dari padat menjadi cair","Menguap — perubahan dari cair menjadi gas","Mengembun — perubahan dari gas menjadi cair"],
+    ans:1
+  },
+  {
+    id:"pg7", topic:"Ekosistem",
+    text:"Organisme yang berperan sebagai produsen dalam rantai makanan adalah...",
+    opts:["Serangga","Tumbuhan hijau","Jamur","Bakteri pengurai"],
+    ans:1
+  },
+  {
+    id:"pg8", topic:"Pengukuran & Besaran",
+    text:"Satuan Internasional (SI) untuk besaran massa adalah...",
+    opts:["Gram","Newton","Kilogram","Ons"],
+    ans:2
+  },
+  {
+    id:"pg9", topic:"Tata Surya",
+    text:"Planet yang disebut planet merah karena permukaannya berwarna kemerahan adalah...",
+    opts:["Venus","Jupiter","Mars","Saturnus"],
+    ans:2
+  },
+  {
+    id:"pg10", topic:"Tata Surya",
+    text:"Gerhana matahari terjadi ketika...",
+    opts:["Bumi berada di antara Matahari dan Bulan","Bulan berada di antara Matahari dan Bumi","Matahari berada di antara Bumi dan Bulan","Bulan dan Bumi berada pada garis lurus tanpa Matahari"],
+    ans:1
+  }
+];
+
+// SECTION B: Pilihan Ganda Kompleks (10 soal) — pilih SEMUA yang benar
+const PGK = [
+  {
+    id:"pgk1", topic:"Organ Pencernaan",
+    text:"Perhatikan daftar berikut: lambung, jantung, usus halus, paru-paru, kerongkongan. Manakah yang termasuk organ sistem pencernaan? (pilih semua yang benar)",
+    opts:["Lambung","Jantung","Usus halus","Kerongkongan (esofagus)"],
+    ans:[0,2,3]
+  },
+  {
+    id:"pgk2", topic:"Sistem Ekskresi",
+    text:"Manakah yang termasuk fungsi ginjal? (pilih semua yang benar)",
+    opts:["Menyaring zat sisa metabolisme dari darah","Mengatur keseimbangan cairan tubuh","Memproduksi sel darah merah","Mengatur tekanan darah melalui hormon renin"],
+    ans:[0,1,3]
+  },
+  {
+    id:"pgk3", topic:"Gerak & Besaran",
+    text:"Sebuah benda dilempar vertikal ke atas. Pernyataan yang BENAR adalah... (pilih semua yang benar)",
+    opts:["Kecepatan benda berkurang saat naik","Percepatan gravitasi selalu ke bawah","Pada titik tertinggi, kecepatan benda = 0","Percepatan benda berubah arah setelah titik tertinggi"],
+    ans:[0,1,2]
+  },
+  {
+    id:"pgk4", topic:"Perubahan Wujud Zat",
+    text:"Faktor yang mempengaruhi kecepatan penguapan air adalah... (pilih semua yang benar)",
+    opts:["Suhu lingkungan","Luas permukaan zat cair","Warna wadah","Aliran udara (angin)"],
+    ans:[0,1,3]
+  },
+  {
+    id:"pgk5", topic:"Ekosistem",
+    text:"Komponen abiotik dalam suatu ekosistem meliputi... (pilih semua yang benar)",
+    opts:["Cahaya matahari","Suhu","Bakteri pengurai","Air dan mineral tanah"],
+    ans:[0,1,3]
+  },
+  {
+    id:"pgk6", topic:"Pengukuran & Besaran",
+    text:"Besaran pokok dalam Sistem Internasional (SI) adalah... (pilih semua yang benar)",
+    opts:["Panjang (meter)","Kecepatan (m/s)","Massa (kilogram)","Kuat arus listrik (ampere)"],
+    ans:[0,2,3]
+  },
+  {
+    id:"pgk7", topic:"Tata Surya",
+    text:"Pernyataan yang benar tentang planet-planet di tata surya kita adalah... (pilih semua yang benar)",
+    opts:["Semua planet mengorbit Matahari","Jupiter adalah planet terbesar dalam tata surya","Venus adalah planet terpanas meskipun bukan yang terdekat dengan Matahari","Bumi adalah satu-satunya planet yang memiliki satelit alami"],
+    ans:[0,1,2]
+  },
+  {
+    id:"pgk8", topic:"Organ Pencernaan",
+    text:"Organ yang terlibat langsung dalam proses pencernaan mekanik adalah... (pilih semua yang benar)",
+    opts:["Mulut (gigi dan lidah)","Lambung (gerakan peristaltik)","Hati","Usus halus (gerakan segmentasi)"],
+    ans:[0,1,3]
+  },
+  {
+    id:"pgk9", topic:"Ekosistem",
+    text:"Peristiwa yang dapat menyebabkan ketidakseimbangan ekosistem adalah... (pilih semua yang benar)",
+    opts:["Penebangan hutan secara liar","Pembuangan limbah industri ke sungai","Reboisasi kawasan gundul","Perburuan predator puncak secara besar-besaran"],
+    ans:[0,1,3]
+  },
+  {
+    id:"pgk10", topic:"Sistem Ekskresi",
+    text:"Zat yang diekskresikan melalui paru-paru adalah... (pilih semua yang benar)",
+    opts:["Karbon dioksida (CO₂)","Uap air (H₂O)","Urea","Oksigen berlebih"],
+    ans:[0,1]
+  }
+];
+
+// SECTION C: Benar/Salah (10 pernyataan)
+const BS = [
+  { id:"bs1", topic:"Organ Pencernaan", text:"Lambung adalah organ pencernaan yang terletak di antara kerongkongan dan usus halus.", ans:true },
+  { id:"bs2", topic:"Sistem Ekskresi", text:"Kulit termasuk organ ekskresi karena mengeluarkan keringat yang mengandung air dan garam mineral.", ans:true },
+  { id:"bs3", topic:"Gerak & Besaran", text:"Sebuah sepeda yang melaju dari rumah ke sekolah dikatakan bergerak karena berpindah tempat.", ans:true },
+  { id:"bs4", topic:"Perubahan Wujud Zat", text:"Air yang dimasukkan ke dalam freezer (pembeku) akan berubah menjadi es. Peristiwa ini disebut membeku.", ans:true },
+  { id:"bs5", topic:"Ekosistem", text:"Dekomposer berperan sebagai konsumen terakhir yang mengubah bahan organik menjadi anorganik.", ans:true },
+  { id:"bs6", topic:"Pengukuran & Besaran", text:"Volume adalah besaran pokok dalam Sistem Internasional.", ans:false },
+  { id:"bs7", topic:"Tata Surya", text:"Merkurius adalah planet yang paling dekat dengan Matahari dan memiliki suhu paling tinggi di tata surya.", ans:false },
+  { id:"bs8", topic:"Organ Pencernaan", text:"Vili usus berfungsi memperluas permukaan usus halus untuk meningkatkan penyerapan nutrisi.", ans:true },
+  { id:"bs9", topic:"Ekosistem", text:"Simbiosis mutualisme terjadi ketika dua organisme hidup berdampingan di mana keduanya saling diuntungkan.", ans:true },
+  { id:"bs10", topic:"Gerak & Besaran", text:"Penggaris dan meteran adalah contoh alat yang digunakan untuk mengukur panjang.", ans:true }
+];
+
+// SECTION D: Isian Singkat (10 soal)
+const IS = [
+  { id:"is1", topic:"Organ Pencernaan", text:"Organ pencernaan yang menghasilkan asam klorida (HCl) untuk membunuh bakteri dan mengaktifkan pepsinogen adalah...", ans:["lambung","gaster","stomach"] },
+  { id:"is2", topic:"Sistem Ekskresi", text:"Organ tubuh manusia yang berfungsi menyaring darah dan menghasilkan urine (air seni) adalah...", ans:["ginjal","kidney","ren"] },
+  { id:"is3", topic:"Gerak & Besaran", text:"Sebuah motor bergerak dengan kecepatan 72 km/jam. Kecepatan tersebut dalam satuan m/s adalah... (isi angka saja)", ans:["20"] },
+  { id:"is4", topic:"Perubahan Wujud Zat", text:"Perubahan wujud dari cair menjadi padat disebut...", ans:["membeku","pembekuan","solidifikasi"] },
+  { id:"is5", topic:"Ekosistem", text:"Tingkatan trofik pertama dalam rantai makanan ditempati oleh organisme yang disebut...", ans:["produsen","tumbuhan","autotrof"] },
+  { id:"is6", topic:"Pengukuran & Besaran", text:"Alat yang digunakan untuk mengukur massa benda dengan tepat di laboratorium adalah...", ans:["neraca","neraca ohaus","timbangan","neraca analitik"] },
+  { id:"is7", topic:"Tata Surya", text:"Planet yang memiliki cincin dari es dan debu yang terlihat jelas adalah...", ans:["saturnus","saturn"] },
+  { id:"is8", topic:"Organ Pencernaan", text:"Proses pencernaan karbohidrat pertama kali dimulai di organ...", ans:["mulut","rongga mulut","cavum oris"] },
+  { id:"is9", topic:"Ekosistem", text:"Hubungan di mana satu organisme diuntungkan sedangkan organisme lain tidak diuntungkan maupun dirugikan disebut simbiosis...", ans:["komensalisme","komensalisme"] },
+  { id:"is10", topic:"Tata Surya", text:"Benda langit yang mengorbit planet disebut...", ans:["satelit","bulan","moon"] }
+];
+
+const ALL_QUESTIONS = { pg: PG, pgk: PGK, bs: BS, is: IS };
+
+// ============================================================
+//  STATE
+// ============================================================
+let student = { nama: "", kelas: "", absen: "" };
+let answers = {};
+let violations = 0;
+let timerInterval = null;
+let timeLeft = 60 * 60; // 60 menit
+let examActive = false;
+let isFullscreen = false;
+
+// ============================================================
+//  SCREEN MANAGEMENT
+// ============================================================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function goToPin() { showScreen('screen-pin'); }
+
+function checkPin() {
+  const val = document.getElementById('pin-input').value;
+  const err = document.getElementById('pin-error');
+  err.style.display = 'none';
+  if(val.length >= 4) {
+    if(val === '9999') {
+      document.getElementById('pin-input').value = '';
+      loadTeacherPanel();
+    } else {
+      err.style.display = 'block';
+      document.getElementById('pin-input').value = '';
+    }
+  }
+}
+
+// ============================================================
+//  START EXAM
+// ============================================================
+function startExam() {
+  const nama = document.getElementById('inp-nama').value.trim();
+  const kelas = document.getElementById('inp-kelas').value;
+  const absen = document.getElementById('inp-absen').value.trim();
+
+  if(!nama || !kelas || !absen) {
+    alert('Lengkapi semua data sebelum memulai!');
+    return;
+  }
+
+  student = { nama, kelas, absen };
+  answers = {};
+  violations = 0;
+  timeLeft = 60 * 60;
+
+  document.getElementById('header-name').textContent = nama;
+  document.getElementById('header-class').textContent = `${kelas} • No. Absen ${absen}`;
+
+  renderExam();
+  showScreen('screen-exam');
+  startTimer();
+  requestFullscreen();
+  setupAntiCheat();
+  updateProgress();
+}
+
+// ============================================================
+//  RENDER EXAM
+// ============================================================
+function renderExam() {
+  const body = document.getElementById('exam-body');
+  body.innerHTML = '';
+
+  // Section A
+  body.innerHTML += sectionHeader('A', 'Pilihan Ganda', 'Pilih satu jawaban yang paling tepat.', PG.length);
+  PG.forEach((q, i) => body.innerHTML += renderPG(q, i+1));
+
+  // Section B
+  body.innerHTML += sectionHeader('B', 'Pilihan Ganda Kompleks', 'Pilih SEMUA jawaban yang benar (bisa lebih dari satu).', PGK.length);
+  PGK.forEach((q, i) => body.innerHTML += renderPGK(q, i+11));
+
+  // Section C
+  body.innerHTML += sectionHeader('C', 'Benar / Salah', 'Tentukan apakah setiap pernyataan BENAR atau SALAH.', BS.length);
+  BS.forEach((q, i) => body.innerHTML += renderBS(q, i+21));
+
+  // Section D
+  body.innerHTML += sectionHeader('D', 'Isian Singkat', 'Isi jawaban singkat pada kotak yang tersedia.', IS.length);
+  IS.forEach((q, i) => body.innerHTML += renderIS(q, i+31));
+}
+
+function sectionHeader(letter, title, desc, count) {
+  return `<div class="section-header">
+    <div class="section-badge">Bagian ${letter}</div>
+    <div>
+      <div class="section-title">${title}</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:2px;">${desc}</div>
+    </div>
+    <div class="section-count">${count} soal</div>
+  </div>`;
+}
+
+function renderPG(q, num) {
+  const opts = q.opts.map((o, i) => {
+    const keys = ['A','B','C','D'];
+    return `<label class="opt-label" id="opt-${q.id}-${i}" onclick="selectPG('${q.id}', ${i})">
+      <span class="opt-key">${keys[i]}</span><span>${o}</span>
+    </label>`;
+  }).join('');
+  return `<div class="q-card" id="card-${q.id}">
+    <div class="q-num">Soal ${num} <span class="topic-tag">${q.topic}</span></div>
+    <div class="q-text">${q.text}</div>
+    <div class="options-list">${opts}</div>
+  </div>`;
+}
+
+function renderPGK(q, num) {
+  const opts = q.opts.map((o, i) => {
+    const keys = ['A','B','C','D'];
+    return `<label class="opt-label" id="opt-${q.id}-${i}" onclick="selectPGK('${q.id}', ${i})">
+      <span class="opt-key">${keys[i]}</span><span>${o}</span>
+    </label>`;
+  }).join('');
+  return `<div class="q-card" id="card-${q.id}">
+    <div class="q-num">Soal ${num} <span class="topic-tag">${q.topic}</span></div>
+    <div class="q-text">${q.text}</div>
+    <div class="options-list">${opts}</div>
+  </div>`;
+}
+
+function renderBS(q, num) {
+  return `<div class="q-card" id="card-${q.id}">
+    <div class="q-num">Soal ${num} <span class="topic-tag">${q.topic}</span></div>
+    <div class="bs-row" id="bsrow-${q.id}">
+      <div class="bs-text">${q.text}</div>
+      <div class="bs-btns">
+        <button class="bs-btn" id="bs-benar-${q.id}" onclick="selectBS('${q.id}', true)">BENAR</button>
+        <button class="bs-btn" id="bs-salah-${q.id}" onclick="selectBS('${q.id}', false)">SALAH</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderIS(q, num) {
+  return `<div class="q-card" id="card-${q.id}">
+    <div class="q-num">Soal ${num} <span class="topic-tag">${q.topic}</span></div>
+    <div class="q-text">${q.text}</div>
+    <input type="text" class="short-input" id="input-${q.id}" 
+      placeholder="Tulis jawaban singkatmu di sini..." 
+      oninput="recordIS('${q.id}')" autocomplete="off">
+  </div>`;
+}
+
+// ============================================================
+//  ANSWER HANDLERS
+// ============================================================
+function selectPG(qid, idx) {
+  // Remove previous selection
+  PG.find(q=>q.id===qid).opts.forEach((_,i) => {
+    document.getElementById(`opt-${qid}-${i}`).classList.remove('selected');
+  });
+  document.getElementById(`opt-${qid}-${idx}`).classList.add('selected');
+  answers[qid] = idx;
+  document.getElementById(`card-${qid}`).classList.add('answered');
+  updateProgress();
+}
+
+function selectPGK(qid, idx) {
+  if(!answers[qid]) answers[qid] = [];
+  const arr = answers[qid];
+  const pos = arr.indexOf(idx);
+  if(pos === -1) { arr.push(idx); document.getElementById(`opt-${qid}-${idx}`).classList.add('selected'); }
+  else { arr.splice(pos,1); document.getElementById(`opt-${qid}-${idx}`).classList.remove('selected'); }
+  if(arr.length > 0) document.getElementById(`card-${qid}`).classList.add('answered');
+  else document.getElementById(`card-${qid}`).classList.remove('answered');
+  updateProgress();
+}
+
+function selectBS(qid, val) {
+  answers[qid] = val;
+  const benar = document.getElementById(`bs-benar-${qid}`);
+  const salah = document.getElementById(`bs-salah-${qid}`);
+  benar.className = 'bs-btn' + (val ? ' sel-benar' : '');
+  salah.className = 'bs-btn' + (!val ? ' sel-salah' : '');
+  document.getElementById(`card-${qid}`).classList.add('answered');
+  updateProgress();
+}
+
+function recordIS(qid) {
+  const val = document.getElementById(`input-${qid}`).value.trim();
+  answers[qid] = val;
+  if(val.length > 0) document.getElementById(`card-${qid}`).classList.add('answered');
+  else document.getElementById(`card-${qid}`).classList.remove('answered');
+  updateProgress();
+}
+
+// ============================================================
+//  PROGRESS
+// ============================================================
+function updateProgress() {
+  let count = 0;
+  PG.forEach(q => { if(answers[q.id] !== undefined) count++; });
+  PGK.forEach(q => { if(answers[q.id] && answers[q.id].length>0) count++; });
+  BS.forEach(q => { if(answers[q.id] !== undefined) count++; });
+  IS.forEach(q => { if(answers[q.id] && answers[q.id].length>0) count++; });
+
+  const pct = Math.round(count / 40 * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-text').textContent = `${count} / 40 dijawab`;
+  document.getElementById('nav-answered').textContent = count;
+}
+
+// ============================================================
+//  TIMER
+// ============================================================
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    if(timeLeft <= 0) { clearInterval(timerInterval); submitExam(); return; }
+    const m = Math.floor(timeLeft/60).toString().padStart(2,'0');
+    const s = (timeLeft%60).toString().padStart(2,'0');
+    document.getElementById('timer-val').textContent = `${m}:${s}`;
+    const box = document.getElementById('timer-box');
+    box.className = 'timer-box';
+    if(timeLeft <= 300) box.classList.add('danger');
+    else if(timeLeft <= 600) box.classList.add('warn');
+  }, 1000);
+}
+
+// ============================================================
+//  ANTI-CHEAT
+// ============================================================
+function requestFullscreen() {
+  const el = document.documentElement;
+  if(el.requestFullscreen) el.requestFullscreen();
+  else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  isFullscreen = true;
+}
+
+function setupAntiCheat() {
+  examActive = true;
+
+  document.addEventListener('visibilitychange', () => {
+    if(!examActive) return;
+    if(document.hidden) recordViolation('Kamu terdeteksi berpindah tab atau meminimalisir jendela!');
+  });
+
+  document.addEventListener('fullscreenchange', () => {
+    if(!examActive) return;
+    if(!document.fullscreenElement) recordViolation('Kamu keluar dari mode layar penuh!');
+  });
+
+  window.addEventListener('blur', () => {
+    if(!examActive) return;
+    recordViolation('Jendela browser tidak aktif terdeteksi!');
+  });
+
+  document.addEventListener('contextmenu', e => { if(examActive) e.preventDefault(); });
+  document.addEventListener('keydown', e => {
+    if(!examActive) return;
+    if(e.ctrlKey && ['c','v','u','s','p'].includes(e.key.toLowerCase())) e.preventDefault();
+    if(e.key === 'F12') e.preventDefault();
+    if(e.altKey && e.key === 'Tab') { e.preventDefault(); recordViolation('Shortcut Alt+Tab terdeteksi!'); }
+  });
+}
+
+function recordViolation(msg) {
+  violations++;
+  const bar = document.getElementById('violation-bar');
+  bar.style.display = 'block';
+  bar.textContent = `⚠️ Pelanggaran ke-${violations}: ${msg} Ini akan dilaporkan ke guru.`;
+
+  if(violations >= 3) {
+    showAlert('Peringatan Serius!', `Kamu telah melakukan ${violations} pelanggaran anti-kecurangan. Terus melanggar akan menyebabkan hasil asesmen otomatis dikumpulkan.`);
+  }
+}
+
+function closeAlert() {
+  document.getElementById('alert-overlay').style.display = 'none';
+  requestFullscreen();
+}
+
+function showAlert(title, msg) {
+  document.getElementById('alert-title').textContent = title;
+  document.getElementById('alert-msg').textContent = msg;
+  document.getElementById('alert-overlay').style.display = 'flex';
+}
+
+// ============================================================
+//  SUBMIT
+// ============================================================
+function confirmSubmit() {
+  if(confirm('Kumpulkan asesmen sekarang? Pastikan semua soal sudah dijawab.')) submitExam();
+}
+
+function submitExam() {
+  examActive = false;
+  clearInterval(timerInterval);
+  if(document.exitFullscreen) document.exitFullscreen();
+  document.getElementById('violation-bar').style.display = 'none';
+
+  // Grade
+  const result = gradeExam();
+  saveResult(result);
+  showResult(result);
+}
+
+function gradeExam() {
+  let topicScores = {};
+  TOPICS.forEach(t => { topicScores[t] = { correct:0, total:0 }; });
+
+  let total = 0;
+
+  // PG
+  PG.forEach(q => {
+    topicScores[q.topic].total++;
+    if(answers[q.id] === q.ans) { total++; topicScores[q.topic].correct++; }
+  });
+
+  // PGK — full credit only if all correct
+  PGK.forEach(q => {
+    topicScores[q.topic].total++;
+    const ua = (answers[q.id] || []).slice().sort().join(',');
+    const ca = q.ans.slice().sort().join(',');
+    if(ua === ca) { total++; topicScores[q.topic].correct++; }
+  });
+
+  // BS
+  BS.forEach(q => {
+    topicScores[q.topic].total++;
+    if(answers[q.id] === q.ans) { total++; topicScores[q.topic].correct++; }
+  });
+
+  // IS — case-insensitive partial match
+  IS.forEach(q => {
+    topicScores[q.topic].total++;
+    const ua = (answers[q.id]||'').toLowerCase().trim();
+    const match = q.ans.some(a => ua.includes(a.toLowerCase()) || a.toLowerCase().includes(ua));
+    if(ua && match) { total++; topicScores[q.topic].correct++; }
+  });
+
+  const pct = Math.round(total / 40 * 100);
+  const level = pct >= 76 ? 'tinggi' : pct >= 51 ? 'sedang' : 'rendah';
+  const timeTaken = 3600 - timeLeft;
+
+  return {
+    nama: student.nama,
+    kelas: student.kelas,
+    absen: student.absen,
+    total,
+    pct,
+    level,
+    topicScores,
+    violations,
+    timeTaken,
+    timestamp: new Date().toLocaleString('id-ID')
+  };
+}
+
+// ============================================================
+//  SHOW RESULT
+// ============================================================
+function showResult(r) {
+  const levelClass = `level-${r.level}`;
+  const levelLabel = r.level === 'tinggi' ? 'Tinggi 🌟' : r.level === 'sedang' ? 'Sedang ✅' : 'Rendah 📚';
+
+  document.getElementById('res-level-badge').className = `level-badge-big ${levelClass}`;
+  document.getElementById('res-level-badge').textContent = levelLabel;
+  document.getElementById('res-score').textContent = r.pct;
+  document.getElementById('res-namaskor').textContent = `Skor Akhir (%) • ${r.total} dari 40 soal benar`;
+
+  // Topic breakdown
+  let tHtml = '<h4>Performa per Topik</h4>';
+  TOPICS.forEach(t => {
+    const s = r.topicScores[t];
+    if(!s || s.total === 0) return;
+    const pct = Math.round(s.correct / s.total * 100);
+    const cls = pct >= 70 ? 'fill-green' : pct >= 40 ? 'fill-yellow' : 'fill-red';
+    tHtml += `<div class="topic-row">
+      <div class="topic-name">${t}</div>
+      <div class="topic-bar-track"><div class="topic-bar-fill ${cls}" style="width:${pct}%"></div></div>
+      <div class="topic-score">${s.correct}/${s.total}</div>
+    </div>`;
+  });
+  document.getElementById('res-topic-breakdown').innerHTML = tHtml;
+
+  // Summary
+  const weakTopics = TOPICS.filter(t => {
+    const s = r.topicScores[t];
+    return s && s.total > 0 && (s.correct / s.total) < 0.5;
+  });
+  const strongTopics = TOPICS.filter(t => {
+    const s = r.topicScores[t];
+    return s && s.total > 0 && (s.correct / s.total) >= 0.7;
+  });
+
+  let summary = `Halo, <strong>${r.nama}</strong>! Kamu menjawab <strong>${r.total} dari 40 soal</strong> dengan benar (${r.pct}%). `;
+  if(strongTopics.length) summary += `Kamu unggul di: <strong>${strongTopics.join(', ')}</strong>. `;
+  if(weakTopics.length) summary += `Topik yang perlu ditingkatkan: <strong style="color:var(--yellow)">${weakTopics.join(', ')}</strong>. `;
+  if(r.violations > 0) summary += `<br><span style="color:var(--red)">⚠️ Tercatat ${r.violations} pelanggaran selama asesmen.</span>`;
+
+  document.getElementById('res-summary').innerHTML = summary;
+  showScreen('screen-result');
+}
+
+// ============================================================
+//  STORAGE
+// ============================================================
+function saveResult(r) {
+  let all = JSON.parse(localStorage.getItem('ipa9_results') || '[]');
+  all.push(r);
+  localStorage.setItem('ipa9_results', JSON.stringify(all));
+}
+
+function getResults() {
+  return JSON.parse(localStorage.getItem('ipa9_results') || '[]');
+}
+
+// ============================================================
+//  TEACHER PANEL
+// ============================================================
+function loadTeacherPanel() {
+  const data = getResults();
+
+  // Summary
+  const rendah = data.filter(d=>d.level==='rendah').length;
+  const sedang = data.filter(d=>d.level==='sedang').length;
+  const tinggi = data.filter(d=>d.level==='tinggi').length;
+  const avgScore = data.length ? Math.round(data.reduce((a,b)=>a+b.pct,0)/data.length) : 0;
+
+  document.getElementById('teacher-summary').innerHTML = `
+    <div class="sum-card c-blue"><div class="val">${data.length}</div><div class="lbl">Total Peserta</div></div>
+    <div class="sum-card c-green"><div class="val">${tinggi}</div><div class="lbl">🟢 Kemampuan Tinggi</div></div>
+    <div class="sum-card c-yellow"><div class="val">${sedang}</div><div class="lbl">🟡 Kemampuan Sedang</div></div>
+    <div class="sum-card c-red"><div class="val">${rendah}</div><div class="lbl">🔴 Kemampuan Rendah</div></div>
+    <div class="sum-card"><div class="val" style="color:var(--accent)">${avgScore}%</div><div class="lbl">Rata-rata Kelas</div></div>
+  `;
+
+  // Render tabs
+  renderTableTab('tab-all', data, 'Semua Siswa');
+  renderTableTab('tab-rendah', data.filter(d=>d.level==='rendah'), 'Kemampuan Rendah (< 51%)');
+  renderTableTab('tab-sedang', data.filter(d=>d.level==='sedang'), 'Kemampuan Sedang (51–75%)');
+  renderTableTab('tab-tinggi', data.filter(d=>d.level==='tinggi'), 'Kemampuan Tinggi (≥ 76%)');
+  renderTopicTab(data);
+
+  showScreen('screen-teacher');
+}
+
+function renderTableTab(tabId, data, title) {
+  if(data.length === 0) {
+    document.getElementById(tabId).innerHTML = `<p style="color:var(--muted);padding:20px;text-align:center;">Belum ada data untuk kategori ini.</p>`;
+    return;
+  }
+
+  // Sort by class then absen
+  const sorted = [...data].sort((a,b) => {
+    if(a.kelas !== b.kelas) return a.kelas.localeCompare(b.kelas);
+    return parseInt(a.absen) - parseInt(b.absen);
+  });
+
+  let html = `<p style="font-size:12px;color:var(--muted);margin-bottom:12px;">${title} — ${data.length} siswa</p>`;
+  html += `<div style="overflow-x:auto;"><table class="data-table">
+    <thead><tr>
+      <th>#</th><th>Nama</th><th>Kelas</th><th>Absen</th><th>Skor</th><th>Benar</th><th>Level</th><th>Pelanggaran</th><th>Waktu</th><th>Timestamp</th>
+    </tr></thead><tbody>`;
+
+  sorted.forEach((d, i) => {
+    const chipClass = `chip-${d.level}`;
+    const levelLabel = d.level === 'tinggi' ? 'Tinggi' : d.level === 'sedang' ? 'Sedang' : 'Rendah';
+    const mnt = Math.floor(d.timeTaken/60);
+    const sec = d.timeTaken % 60;
+    html += `<tr>
+      <td style="color:var(--muted)">${i+1}</td>
+      <td style="font-weight:600">${d.nama}</td>
+      <td>${d.kelas}</td>
+      <td style="font-family:var(--mono)">${d.absen}</td>
+      <td><span class="score-mono">${d.pct}%</span></td>
+      <td style="color:var(--muted)">${d.total}/40</td>
+      <td><span class="level-chip ${chipClass}">${levelLabel}</span></td>
+      <td style="color:${d.violations>0?'var(--red)':'var(--muted)'}">${d.violations}</td>
+      <td style="color:var(--muted);font-family:var(--mono)">${mnt}m ${sec}s</td>
+      <td style="color:var(--muted);font-size:11px">${d.timestamp}</td>
+    </tr>`;
+  });
+
+  html += '</tbody></table></div>';
+  document.getElementById(tabId).innerHTML = html;
+}
+
+function renderTopicTab(data) {
+  if(data.length === 0) {
+    document.getElementById('tab-topik').innerHTML = `<p style="color:var(--muted);padding:20px;text-align:center;">Belum ada data.</p>`;
+    return;
+  }
+
+  let html = `<p style="font-size:12px;color:var(--muted);margin-bottom:16px;">Rata-rata kemampuan kelas per topik</p>`;
+  html += `<div style="overflow-x:auto;"><table class="data-table">
+    <thead><tr>
+      <th>Topik</th><th>Rata-rata Benar</th><th>Persentase</th><th>Siswa Kesulitan</th><th>Status</th>
+    </tr></thead><tbody>`;
+
+  TOPICS.forEach(t => {
+    const relevant = data.filter(d => d.topicScores && d.topicScores[t] && d.topicScores[t].total > 0);
+    if(!relevant.length) return;
+    const avgPct = Math.round(relevant.reduce((a,d) => a + (d.topicScores[t].correct / d.topicScores[t].total * 100), 0) / relevant.length);
+    const struggling = relevant.filter(d => (d.topicScores[t].correct / d.topicScores[t].total) < 0.5).length;
+    const status = avgPct >= 70 ? '<span style="color:var(--green)">✓ Baik</span>' : avgPct >= 50 ? '<span style="color:var(--yellow)">⚠ Perlu Perhatian</span>' : '<span style="color:var(--red)">✗ Perlu Remedial</span>';
+    const barCls = avgPct >= 70 ? 'fill-green' : avgPct >= 50 ? 'fill-yellow' : 'fill-red';
+
+    html += `<tr>
+      <td style="font-weight:600">${t}</td>
+      <td style="color:var(--muted)">${(relevant.reduce((a,d)=>a+d.topicScores[t].correct,0)/relevant.length).toFixed(1)} soal</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="width:80px;height:6px;background:var(--border);border-radius:99px;overflow:hidden;">
+            <div class="topic-bar-fill ${barCls}" style="width:${avgPct}%;height:100%"></div>
+          </div>
+          <span style="font-family:var(--mono);font-size:12px">${avgPct}%</span>
+        </div>
+      </td>
+      <td style="color:var(--red)">${struggling} siswa</td>
+      <td>${status}</td>
+    </tr>`;
+  });
+
+  html += '</tbody></table></div>';
+  document.getElementById('tab-topik').innerHTML = html;
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById(`tab-${tab}`).classList.add('active');
+}
+
+// ============================================================
+//  EXPORT CSV
+// ============================================================
+function exportCSV() {
+  const data = getResults();
+  if(!data.length) { alert('Belum ada data untuk diekspor.'); return; }
+
+  const headers = ['No','Nama','Kelas','Absen','Skor (%)','Jawaban Benar','Level','Pelanggaran','Waktu (mnt)','Timestamp',
+    ...TOPICS.map(t => `${t} (%)`)].join(',');
+
+  const rows = data.map((d, i) => {
+    const topicPcts = TOPICS.map(t => {
+      const s = d.topicScores[t];
+      if(!s || s.total === 0) return 'N/A';
+      return Math.round(s.correct / s.total * 100) + '%';
+    });
+    const mins = Math.floor(d.timeTaken/60);
+    return [i+1, `"${d.nama}"`, d.kelas, d.absen, d.pct, d.total, d.level, d.violations, mins, `"${d.timestamp}"`, ...topicPcts].join(',');
+  });
+
+  const csv = [headers, ...rows].join('\n');
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `Asesmen_IPA9_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click(); URL.revokeObjectURL(url);
+}
+
+function clearData() {
+  if(confirm('Hapus SEMUA data hasil asesmen? Tindakan ini tidak bisa dibatalkan!')) {
+    localStorage.removeItem('ipa9_results');
+    loadTeacherPanel();
+    alert('Semua data berhasil dihapus.');
+  }
+}
+</script>
+</body>
+</html>
